@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Ayeesha</title>
+  <style>
+  #start {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff6ec4, #7873f5, #4adeff, #ff9f68);
+    background-size: 400% 400%;
+    animation: bg 10s ease infinite;
+    text-align: center;
+    color: white;
+  }
+
+  @keyframes bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .intro-card {
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    width: 80%;
+    max-width: 350px;
+  }
+
+  .intro-card h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .intro-card p {
+    margin: 10px 0;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4fa3;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+</style>
+
+  <link rel="stylesheet" href="HBDstyle.css">
+</head>
+<body>
+
+  <div id="start-screen">
+    <h1>
+  <span id="typed-text"></span><span id="cursor">|</span>
+  </h1>
+    <button onclick="start()">Open Surprise 🎁</button>
+  </div>
+
+  
+  <div id="slideshow-screen" class="hidden">
+
+    <div id="media-box"></div>
+
+    <div id="letter">
+      <h2>For You ❤️</h2>
+      <p>
+        Happy birthday. Ayeeshaaa!!😭❤️
+Omo, i don't even know what to say.
+Thank you for being you(not the silly you tho), for caring in the least weird way possible. 😂❤️ 
+I lowkey miss the study sessions we used to have together from explaining things to each other (especially Physics 😭), to arguing over random stuff, doing assignments, yapping about Skujy and Sad Tutors (we still do this one sometimes sha 😂), leaving tutorials together to pray or because it was closing hour, and keeping seats for you and Alimah.
+Damn, you guys don't know how much I struggle with these science students. Sometimes I just sit there looking like a mumu in class. It's hard relating with them properly, and I'm always careful with my words. I honestly wish I was with you guys instead.
+I remember when I called someone stupid or mad. You needed to see the way they looked at me likeee, gosh. I was just there wondering what I had done wrong.
+But it is what it is sha. I'm still with you guys regardless. I can't keep running away from tutorial all the time before people start thinking I only come because of my friends.
+
+Thank you for always listening to my rants and problems, for advising me, and always being there for me. And please, stop replying me with "what"?? I really do not like it. Sometimes, it makes it seem like you're disturbed by my texts. I don't take it too seriously because I  know you do it to others too, not just me.
+Alsooo, first semster wasn't easy, especially with all the overnights, we almost never got along during most of them, and honestly, I still don't know why. But somehow, we made it through.
+
+Thank you for the free Fab biscuits, bottled water, and Capri-Sun. Thank you for the constant pele, okomi. Thank you for always reminding me to pray, checking up on me, and for the countless times you've said, "Modupe, have you prayed? Better stand up and go and pray."
+I'm grateful to Allah for that, because those reminders mean more to me than you probably realize.
+
+I want you to know that I am truly grateful for you. I genuinely love being around you.
+Thank God you've reduced some of those behaviours. We can now wear your bonnet and rest on your pillow. I even wore my socks and stayed on your bed, and you didn't complain maybe you didn't notice, or maybe you just didn't mind. Either way, you've adjusted, and I'm really glad about that.
+
+My most unforgettable moment with you was when I slept over. We started off a bit awkwardly at first, but then we began talking genuinely until we both fell asleep. Geezz, Aisha!! I can never forget that.
+ I love you sooooooooooo much. 😭❤️
+I'd always be there for youu, always listen to you rant over and over again, i go spoil you when I don get moneyyyy.
+And yes, remember that you're soooo beautiful. Never doubt your worth or your beauty or your way of loving abeg. You are beautiful inside and out, my Queen.
+Sometimes Allah removes certain people from our lives not to punish us, but to make room for something better. May he grant you the wisdom to trust his plans and the peace to accept whatever is best for you. 
+ I pray almighty Allah increases you(and me) in FAITH, wisdom, happiness and good health. May he make all your affairs easy and grant you success in this life and hereafter. May he protect you from harm, forgive your sins and have mercy upon you and every loved one of yours. May he bless you with long life filled with barakah, goodness and every thing good life has to offer. May Allah's  mercy and blessings always surround you.
+May he always guide every step or path you take in this life. May he make all your sacrifices and your parents own worth it. May he answer all your silent and sincere prayers or duas with mine also.  May Allah make us among his righteous servants. 😭 Amin.
+Happy birthday once again, I love you soooo much, my Queen! ❤️
+      </p>
+    </div>
+
+    <!-- MUSIC -->
+    <audio id="music" loop >
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+  </div>
+  <div id="slideshow-screen" class="hidden">
+
+  <div id="media-box"></div>
+
+  <div id="letter">
+    ...epistle...
+  </div>
+
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  
+    <script>
+        const text = "Happy Birthday Ayeesha ❤️";
+let i = 0;
+
+function typeIntro() {
+  const el = document.getElementById("typed-text");
+
+  if (i < text.length) {
+    el.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeIntro, 100);
+  }
+}
+
+window.addEventListener("load", typeIntro);
+
+const media = [
+  "picture1.jpeg",
+  "picture2.jpeg",
+  "picture3.jpeg",
+  "video0.mp4",
+  "picture4.jpeg",
+  "picture5.jpeg",
+  "picture6.jpeg",
+  "video.mp4",
+  "picture7.jpeg",
+  "video2.mp4"
+];
+
+let index = 0;
+
+function start() {
+  document.getElementById("start-screen").style.display = "none";
+  document.getElementById("slideshow-screen").classList.remove("hidden");
+
+  const music = document.getElementById("music");
+  music.currentTime = 0;
+  music.play();
+
+  showMedia();
+
+  confetti({
+    particleCount: 200,
+    spread: 100
+  });
+}
+
+function showMedia() {
+  const box = document.getElementById("media-box");
+  const item = media[index];
+
+  if (item.endsWith(".mp4")) {
+    box.innerHTML = `
+      <video autoplay playsinline controls>
+        <source src="${item}">
+      </video>
+    `;
+
+    const video = box.querySelector("video");
+    video.onended = next;
+    video.onerror = next;
+
+  } else {
+    box.innerHTML = `<img src="${item}">`;
+    setTimeout(next, 4000);
+  }
+}
+
+ function next() {
+  index++;
+
+  if (index < media.length) {
+    showMedia();
+  } else {
+    endSlideshow();
+  }
+}
+
+
+function endSlideshow() {
+  const mediaBox = document.getElementById("media-box");
+  const letter = document.getElementById("letter");
+
+  // fade out current content
+  mediaBox.classList.add("ending");
+  letter.classList.add("ending");
+
+  setTimeout(() => {
+    mediaBox.style.display = "none";
+    letter.style.display = "none";
+
+    const box = document.getElementById("slideshow-screen");
+
+    box.innerHTML = `
+      <div class="final-message">
+        <h2>❤️ The End ❤️</h2>
+        <p>Happy Birthday Once Again, Ayeesha ❤️</p>
+        <p>Thank you for watching ✨</p>
+      </div>
+    `;
+  }, 5500);
+}
+    </script>
+</body>
+</html>
